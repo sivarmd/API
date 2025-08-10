@@ -1,0 +1,26 @@
+package GraphQL;
+
+import static io.restassured.RestAssured.given;
+
+import org.testng.Assert;
+
+import io.restassured.path.json.JsonPath;
+
+public class GraphQL1 {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		String response = given().log().all().header("Content-Type","application/json")
+	            .body("{\"query\":\"query($characterId: Int!,$locationId: Int!,$episodeId:Int!)\\n{\\n  character(characterId: $characterId)\\n  {\\n    name\\n    gender\\n    status\\n    id\\n  }\\n  location(locationId: $locationId)\\n  {\\n    name\\n    dimension\\n  }\\n  episode(episodeId:$episodeId)\\n  {\\n    name\\n    air_date\\n    episode\\n  }\\n  characters(filters: {name:\\\"Rahul1\\\"})\\n  {\\n    info{\\n      count\\n    }\\n    result\\n    {\\n      name\\n      type\\n    }\\n  }\\n  episodes(filters:{episode:\\\"hulu1\\\"})\\n  {\\n    result{\\n      id\\n      name\\n      air_date\\n      episode\\n    }\\n  }\\n}\\n\\n\\n\\n\\n\",\"variables\":{\"characterId\":3333,\"locationId\":22333,\"episodeId\":12}}")
+		        .when().post("https://rahulshettyacademy.com/gq/graphql")
+		        .then().extract().response().asString();
+	            
+	            System.out.println(response);
+	            
+	            JsonPath js = new JsonPath(response);
+	            String characterName = js.getString("data.character.name");
+	            Assert.assertEquals(characterName, "Robin");
+
+	}
+
+}
